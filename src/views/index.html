@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ESPE-Alert | Identificación de Emisor</title>
+    <link rel="stylesheet" href="css/register.css" />
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+
+    <div class="container">
+        <div class="card">
+
+            <div class="logo">
+                <div class="logo-icon">&#9888;</div>
+                <div class="logo-text">ESPE<span>-Alert</span></div>
+            </div>
+
+            <p class="subtitle">Sistema de Alertas de Emergencia</p>
+
+            <div class="status-bar">
+                <div class="status-dot"></div>
+                <span class="status-text">Sistema Activo</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="form-title">Registro de Emisor</p>
+
+            <form id="register-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Nombre del Emisor</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">&#128100;</span>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Ingresa tu nombre completo"
+                            required
+                            autocomplete="off"
+                            autofocus
+                        />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    &#128275; Acceder al Panel
+                </button>
+            </form>
+
+            <p class="footer-note">
+                Universidad de las Fuerzas Armadas ESPE &mdash; 2026
+            </p>
+
+        </div>
+    </div>
+    <script src="js/register.js"></script>
+</body>
+</html>

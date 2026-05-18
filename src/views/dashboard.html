@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ESPE-Alert | Panel de Control</title>
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-brand">
+            <div class="brand-icon">&#9888;</div>
+            <div>
+                <div class="brand-name">ESPE<span>-Alert</span></div>
+                <div class="brand-sub">Centro de Control de Emergencias</div>
+            </div>
+        </div>
+        <div class="header-meta">
+            <div class="live-badge">
+                <div class="live-dot"></div>
+                <span class="live-text">En Vivo</span>
+            </div>
+            <div class="user-chip">
+                <span class="user-icon">&#128100;</span>
+                <span id="usernameDisplay">Emisor</span>
+            </div>
+            <div class="clock" id="clock">--:--:--</div>
+        </div>
+    </header>
+
+    <div class="main">
+
+        <aside class="send-panel">
+            <p class="panel-title">&#128317; Emitir Alerta</p>
+
+            <div class="form-group">
+                <label>Tipo de Alerta</label>
+                <input type="hidden" id="alertType" value="General" />
+                <div class="alert-types">
+                    <button class="alert-type-btn selected" onclick="selectType(this, 'Incendio')">
+                        <span class="type-icon">&#128293;</span>
+                        Incendio
+                    </button>
+                    <button class="alert-type-btn" onclick="selectType(this, 'Médica')">
+                        <span class="type-icon">&#128657;</span>
+                        Médica
+                    </button>
+                    <button class="alert-type-btn" onclick="selectType(this, 'Seguridad')">
+                        <span class="type-icon">&#128680;</span>
+                        Seguridad
+                    </button>
+                    <button class="alert-type-btn" onclick="selectType(this, 'Evacuación')">
+                        <span class="type-icon">&#128694;</span>
+                        Evacuación
+                    </button>
+                    <button class="alert-type-btn" onclick="selectType(this, 'General')">
+                        <span class="type-icon">&#128276;</span>
+                        General
+                    </button>
+                    <button class="alert-type-btn" onclick="selectType(this, 'Sismos')">
+                        <span class="type-icon">&#127754;</span>
+                        Sismos
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="alertMessage">Descripción del Incidente</label>
+                <textarea
+                    id="alertMessage"
+                    placeholder="Describe la situación de emergencia..."
+                    maxlength="300"
+                ></textarea>
+            </div>
+
+            <button class="btn-send" onclick="sendAlert()">
+                &#128317; Emitir Alerta
+            </button>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-value" id="totalAlerts">0</div>
+                    <div class="stat-label">Alertas Emitidas</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="connectedUsers" style="color:#22c55e;">1</div>
+                    <div class="stat-label">Conectados</div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="feed-panel">
+
+            <div class="alert-list" id="alertList">
+                <div class="empty-state" id="emptyState">
+                    <span class="empty-icon">&#128681;</span>
+                    <p>Sin alertas activas — Sistema en espera</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/script.js" defer></script>
+</body>
+</html>
